@@ -12,6 +12,7 @@ using MFMFMS.Application.Features.Givings.Queries.GetGivingLists;
 using MFMFMS.Application.Features.Givings.Queries.GetGivingListsByMonthAndYear;
 using MFMFMS.Application.Features.Givings.Queries.GetMonthlyGivingStatistics;
 using MFMFMS.Application.Features.Givings.Queries.GetTotalGivingStatistics;
+using MFMFMS.Application.Features.Givings.Queries.SearchGivings;
 using MFMFMS.Application.Utilities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -130,6 +131,16 @@ namespace MFMFMS.API.Controllers
 
         [HttpGet("by-month-year")]
         public async Task<ActionResult<List<GivingListsByMonthAndYearDTO>>> GetByMonthAndYear([FromQuery] GetGivingListsByMonthAndYearQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            HttpContext.InsertPaginationInformationInHeader(result.TotalAmountOfRecords);
+
+            return result.Items;
+        }
+
+        [HttpGet("search")]
+        public async Task<ActionResult<List<GivingListsDTO>>> Search([FromQuery] SearchGivingsQuery query)
         {
             var result = await _mediator.Send(query);
 

@@ -17,6 +17,19 @@ Content-type: application/json
 GET {{Host}}
 Accept: application/json
 
+
+### Search Offerings
+GET {{Host}}/search?searchTerm=2300&categoryName=Offering&page=1&recordsPerPage=10
+Accept: application/json
+
+### Search Tithes
+GET {{Host}}/search?searchTerm=John&categoryName=Tithe&page=1&recordsPerPage=10
+Accept: application/json
+
+### Search Seeds
+GET {{Host}}/search?searchTerm=2026&categoryName=Seed&page=1&recordsPerPage=10
+Accept: application/json
+
 ### Search by Id
 
 GET {{Host}}/01a0a4e3-98a9-75a1-a394-07385dddd20b

@@ -21,5 +21,7 @@ namespace MFMFMS.Application.Contracts.Repositories
         Task<TotalGivingStatisticsDTO> GetTotalGivingStatistics();
         Task<MonthlyGivingStatisticsDTO> GetMonthlyGivingStatistics(int month, int year);
         Task<AnnualGivingStatisticsDTO> GetAnnualGivingStatistics(int year);
+
+        Task<(IEnumerable<Giving> Items, int TotalCount)> Search(string searchTerm, string categoryName, int page, int recordsPerPage);
     }
 }

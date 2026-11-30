@@ -8,6 +8,7 @@ using MFMFMS.Application.Features.Givings.Queries.GetTotalGivingStatistics;
 using MFMFMS.Domain.Entities;
 using MFMFMS.Persistence.Utilities;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace MFMFMS.Persistence.Repositories
 {
@@ -230,6 +231,95 @@ namespace MFMFMS.Persistence.Repositories
                 .OrderByDescending(x => x.Date)
                 .Paginate(filter.Page, filter.RecordsPerPage)
                 .ToListAsync();
+        }
+
+        public async Task<(IEnumerable<Giving> Items, int TotalCount)> Search(string searchTerm, string categoryName, int page, int recordsPerPage)
+        {
+            if (page < 1)
+                throw new ArgumentOutOfRangeException(nameof(page));
+
+            if (recordsPerPage < 1)
+                throw new ArgumentOutOfRangeException(nameof(recordsPerPage));
+
+            if (string.IsNullOrWhiteSpace(categoryName))
+                throw new ArgumentException("Category name is required.", nameof(categoryName));
+
+            var query = _db.Givings
+                .AsNoTracking()
+                .Where(x => !x.IsDeleted &&
+                            x.Category != null &&
+                            x.Category.Name == categoryName);
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                searchTerm = searchTerm.Trim();
+                var year = 0;
+
+                var isAmount =
+                    decimal.TryParse(
+                        searchTerm,
+                        NumberStyles.Number,
+                        CultureInfo.CurrentCulture,
+                        out var amount) ||
+                    decimal.TryParse(
+                        searchTerm,
+                        NumberStyles.Number,
+                        CultureInfo.InvariantCulture,
+                        out amount);
+
+                var isYear = searchTerm.Length == 4 &&
+                             int.TryParse(searchTerm, out year) &&
+                             year >= 1 && year <= 9999;
+
+                var dateFormats = new[]
+                {
+            "yyyy-MM-dd",
+            "dd.MM.yyyy",
+            "d.M.yyyy",
+            "MM/dd/yyyy"
+        };
+
+                var isDate = DateTime.TryParseExact(
+                    searchTerm,
+                    dateFormats,
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out var date);
+
+                query = query.Where(x =>
+                    x.Summary.Contains(searchTerm) ||
+
+                    (isAmount && x.Amount == amount) ||
+
+                    (isYear && x.Date.Year == year) ||
+
+                    (isDate &&
+                     x.Date >= date.Date &&
+                     x.Date < date.Date.AddDays(1)) ||
+
+                    (x.Meeting != null &&
+                     (
+                         x.Meeting.MessageTitle.Contains(searchTerm) ||
+                         (x.Meeting.Summary != null &&
+                          x.Meeting.Summary.Contains(searchTerm)) ||
+                         x.Meeting.Minister.Contains(searchTerm)
+                     ))
+                );
+            }
+
+            var totalCount = await query.CountAsync();
+
+            var items = await query
+                .Include(x => x.Category)
+                .Include(x => x.Meeting)
+                    .ThenInclude(x => x!.MeetingCategory)
+                .OrderByDescending(x => x.Date)
+                .ThenByDescending(x => x.Id)
+                .Skip((page - 1) * recordsPerPage)
+                .Take(recordsPerPage)
+                .ToListAsync();
+
+            return (items, totalCount);
         }
     }
 }
