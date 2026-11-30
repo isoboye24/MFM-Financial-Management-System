@@ -21,6 +21,12 @@ GET {{Host}}/deleted
 Accept: application/json
 
 
+### Search
+
+GET {{Host}}/search?searchTerm=500&page=1&recordsPerPage=10
+ACCEPT: application/json
+
+
 ### Search by Id
 
 GET {{Host}}/019fe626-cf89-7aab-b6ee-2d9d909e53a6
