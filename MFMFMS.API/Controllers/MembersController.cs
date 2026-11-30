@@ -10,6 +10,7 @@ using MFMFMS.Application.Features.Members.Queries.GetDeletedMemberLists;
 using MFMFMS.Application.Features.Members.Queries.GetMemberDetail;
 using MFMFMS.Application.Features.Members.Queries.GetMemberLists;
 using MFMFMS.Application.Features.Members.Queries.GetTotalMemberStatistics;
+using MFMFMS.Application.Features.Members.Queries.SearchMembers;
 using MFMFMS.Application.Utilities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -181,6 +182,16 @@ namespace MFMFMS.API.Controllers
             var query = new GetTotalMemberStatisticsQuery();
 
             return await _mediator.Send(query);
+        }
+
+        [HttpGet("search")]
+        public async Task<ActionResult<List<MemberListsDTO>>> Search([FromQuery] SearchMembersQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            HttpContext.InsertPaginationInformationInHeader(result.TotalAmountOfRecords);
+
+            return result.Items;
         }
     }
 }

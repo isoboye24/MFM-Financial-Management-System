@@ -19,6 +19,27 @@ Content-type: application/json
 GET {{Host}}
 Accept: application/json
 
+
+### Search by first name
+GET {{Host}}/search?searchTerm=2026-11-01&page=1&recordsPerPage=10
+Accept: application/json
+
+### Search by full name
+GET {{Host}}/search?searchTerm=Martins%20Momodu&page=1&recordsPerPage=10
+Accept: application/json
+
+### Search by phone number
+GET {{Host}}/search?searchTerm=49&page=1&recordsPerPage=10
+Accept: application/json
+
+### Search by position
+GET {{Host}}/search?searchTerm=Pastor&page=1&recordsPerPage=10
+Accept: application/json
+
+### Search by gender
+GET {{Host}}/search?searchTerm=Male&page=1&recordsPerPage=10
+Accept: application/json
+
 ### Search by Id
 
 GET {{Host}}/01a1848a-8e3d-754b-a785-46afd928abc3

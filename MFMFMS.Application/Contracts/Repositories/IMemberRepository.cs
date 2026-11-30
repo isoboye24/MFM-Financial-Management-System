@@ -15,5 +15,7 @@ namespace MFMFMS.Application.Contracts.Repositories
         Task<TotalMemberStatisticsDTO> GetTotalMemberStatistics();
 
         Task<bool> IsImagePathInUse(string imagePath);
+
+        Task<(IEnumerable<Member> Items, int TotalCount)> Search(string searchTerm, int page, int recordsPerPage);
     }
 }
