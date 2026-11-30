@@ -9,6 +9,7 @@ using MFMFMS.Application.Features.Meetings.Queries.GetDeletedMeetingLists;
 using MFMFMS.Application.Features.Meetings.Queries.GetMeetingDetail;
 using MFMFMS.Application.Features.Meetings.Queries.GetMeetingLists;
 using MFMFMS.Application.Features.Meetings.Queries.GetMeetingListsByMonthAndYear;
+using MFMFMS.Application.Features.Meetings.Queries.SearchMeeting;
 using MFMFMS.Application.Utilities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -113,6 +114,16 @@ namespace MFMFMS.API.Controllers
 
         [HttpGet("by-month-year")]
         public async Task<ActionResult<List<MeetingListsByMonthAndYearDTO>>> GetByMonthAndYear([FromQuery] GetMeetingListsByMonthAndYearDTOQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            HttpContext.InsertPaginationInformationInHeader(result.TotalAmountOfRecords);
+
+            return result.Items;
+        }
+
+        [HttpGet("search")]
+        public async Task<ActionResult<List<MeetingListsDTO>>> Search([FromQuery] SearchMeetingsQuery query)
         {
             var result = await _mediator.Send(query);
 

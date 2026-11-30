@@ -11,5 +11,7 @@ namespace MFMFMS.Application.Contracts.Repositories
         Task<IEnumerable<Meeting>> GetFiltered(MeetingsFilterDTO filter);
         Task<IEnumerable<Meeting>> GetDeletedFiltered(DeletedMeetingsFilterDTO filter);
         Task<IEnumerable<Meeting>> GetFilteredByMonthAndYear(MeetingListsByMonthAndYearFilterDTO filter);
+
+        Task<(IEnumerable<Meeting> Items, int TotalCount)> Search(string searchTerm, int page, int recordsPerPage);
     }
 }

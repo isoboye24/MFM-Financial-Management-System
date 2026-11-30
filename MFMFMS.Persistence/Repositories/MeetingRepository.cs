@@ -5,6 +5,7 @@ using MFMFMS.Application.Features.Meetings.Queries.GetMeetingListsByMonthAndYear
 using MFMFMS.Domain.Entities;
 using MFMFMS.Persistence.Utilities;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace MFMFMS.Persistence.Repositories
 {
@@ -87,6 +88,79 @@ namespace MFMFMS.Persistence.Repositories
                 .OrderByDescending(x => x.Date)
                 .Paginate(filter.Page, filter.RecordsPerPage)
                 .ToListAsync();
+        }
+
+        public async Task<(IEnumerable<Meeting> Items, int TotalCount)> Search(
+    string searchTerm, int page, int recordsPerPage)
+        {
+            if (page < 1)
+                throw new ArgumentOutOfRangeException(nameof(page));
+
+            if (recordsPerPage < 1)
+                throw new ArgumentOutOfRangeException(nameof(recordsPerPage));
+
+            var query = _db.Meetings
+                .AsNoTracking()
+                .Where(x => !x.IsDeleted);
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                searchTerm = searchTerm.Trim();
+
+                var isAttendance = int.TryParse(searchTerm, out var attendance);
+
+                var year = 0;
+                var isYear = searchTerm.Length == 4 &&
+                             int.TryParse(searchTerm, out year) &&
+                             year >= 1 && year <= 9999;
+
+                var dateFormats = new[]
+                {
+            "yyyy-MM-dd",
+            "dd.MM.yyyy",
+            "d.M.yyyy",
+            "MM/dd/yyyy"
+        };
+
+                var isDate = DateTime.TryParseExact(
+                    searchTerm,
+                    dateFormats,
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out var date);
+
+                query = query.Where(x =>
+                    x.MessageTitle.Contains(searchTerm) ||
+                    (x.Summary != null && x.Summary.Contains(searchTerm)) ||
+                    x.Minister.Contains(searchTerm) ||
+
+                    (x.MeetingCategory != null &&
+                     x.MeetingCategory.Name.Contains(searchTerm)) ||
+
+                    (isAttendance &&
+                        (x.NoOfMaleAttendance == attendance ||
+                         x.NoOfFemaleAttendance == attendance ||
+                         x.NoOfChildrenAttendance == attendance)) ||
+
+                    (isYear && x.Date.Year == year) ||
+
+                    (isDate &&
+                        x.Date >= date.Date &&
+                        x.Date < date.Date.AddDays(1))
+                );
+            }
+
+            var totalCount = await query.CountAsync();
+
+            var items = await query
+                .Include(x => x.MeetingCategory)
+                .OrderByDescending(x => x.Date)
+                .ThenByDescending(x => x.Id)
+                .Skip((page - 1) * recordsPerPage)
+                .Take(recordsPerPage)
+                .ToListAsync();
+
+            return (items, totalCount);
         }
     }
 }

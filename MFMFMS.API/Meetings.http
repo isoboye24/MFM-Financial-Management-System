@@ -26,6 +26,12 @@ GET {{Host}}/deleted
 Accept: application/json
 
 
+### Search
+
+GET {{Host}}/search?searchTerm=Great&page=1&recordsPerPage=10
+ACCEPT: application/json
+
+
 ### Search by Id
 
 GET {{Host}}/019fe83d-9234-7a08-b2f4-0ac2b710e3ff
