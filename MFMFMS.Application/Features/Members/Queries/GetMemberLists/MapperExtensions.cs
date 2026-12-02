@@ -18,7 +18,7 @@ namespace MFMFMS.Application.Features.Members.Queries.GetMemberLists
                 
                 PositionName = member.Position?.Name ?? string.Empty,
                 GenderName = member.Gender?.Name ?? string.Empty,
-                CreatedAt = DateOnly.FromDateTime(member.CreationTime ?? DateTime.Now)
+                CreatedAt = member.CreationTime ?? DateTime.Now
             };
         }
     }

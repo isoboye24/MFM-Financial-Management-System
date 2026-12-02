@@ -28,7 +28,7 @@ Accept: application/json
 
 ### Search
 
-GET {{Host}}/search?searchTerm=Great&page=1&recordsPerPage=10
+GET {{Host}}/search?searchTerm=e&page=1&recordsPerPage=10
 ACCEPT: application/json
 
 

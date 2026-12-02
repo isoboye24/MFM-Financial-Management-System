@@ -19,7 +19,7 @@ Accept: application/json
 
 
 ### Search Offerings
-GET {{Host}}/search?searchTerm=2300&categoryName=Offering&page=1&recordsPerPage=10
+GET {{Host}}/search?searchTerm=2026&categoryName=Offering&page=1&recordsPerPage=10
 Accept: application/json
 
 ### Search Tithes

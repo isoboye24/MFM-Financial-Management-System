@@ -11,7 +11,11 @@
                 Date = giving.Date,
                 Summary = giving.Summary,
                 CategoryName = giving.Category?.Name ?? string.Empty,
-                MessageTitle = giving.Meeting?.MessageTitle ?? string.Empty
+                MessageTitle = giving.Meeting?.MessageTitle ?? string.Empty,
+
+                MeetingId = giving.MeetingId,
+                Minister = giving.Meeting?.Minister ?? string.Empty,
+                MeetingCategoryName = giving.Meeting?.MeetingCategory?.Name ?? string.Empty
             };
         }
     }
