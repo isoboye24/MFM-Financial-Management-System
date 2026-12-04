@@ -8,6 +8,7 @@ using MFMFMS.Application.Features.Expenditures.Commands.UpdateExpenditure;
 using MFMFMS.Application.Features.Expenditures.Queries.GetAnnualExpenditureStatistics;
 using MFMFMS.Application.Features.Expenditures.Queries.GetDeletedExpenditureLists;
 using MFMFMS.Application.Features.Expenditures.Queries.GetExpenditureDetail;
+using MFMFMS.Application.Features.Expenditures.Queries.GetExpenditureExist;
 using MFMFMS.Application.Features.Expenditures.Queries.GetExpenditureLists;
 using MFMFMS.Application.Features.Expenditures.Queries.GetExpenditureListsByMonthAndYear;
 using MFMFMS.Application.Features.Expenditures.Queries.GetMonthlyExpendituresStatistics;
@@ -140,6 +141,14 @@ namespace MFMFMS.API.Controllers
             HttpContext.InsertPaginationInformationInHeader(result.TotalAmountOfRecords);
 
             return result.Items;
+        }
+
+        [HttpGet("exists")]
+        public async Task<ActionResult<bool>> Exists([FromQuery] GetExpenditureExistsQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            return result;
         }
     }
 }

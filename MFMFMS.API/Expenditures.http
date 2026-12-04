@@ -1,5 +1,9 @@
 @Host = http://192.168.0.195:7200/api/expenditures
 
+### Exists
+
+GET {{Host}}/exists?summary=Refreshment&date=2026-08-18
+
 ### Insert
 
 Post {{Host}}
