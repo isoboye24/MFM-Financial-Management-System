@@ -7,6 +7,7 @@ using MFMFMS.Application.Features.Documents.Commands.RestoreDocument;
 using MFMFMS.Application.Features.Documents.Commands.UpdateDocument;
 using MFMFMS.Application.Features.Documents.Queries.GetDeletedDocumentLists;
 using MFMFMS.Application.Features.Documents.Queries.GetDocumentDetail;
+using MFMFMS.Application.Features.Documents.Queries.GetDocumentExist;
 using MFMFMS.Application.Features.Documents.Queries.GetDocumentLists;
 using MFMFMS.Application.Utilities;
 using Microsoft.AspNetCore.Mvc;
@@ -21,6 +22,14 @@ namespace MFMFMS.API.Controllers
         public DocumentsController(IMediator mediator)
         {
             _mediator = mediator;
+        }
+
+        [HttpGet("exists")]
+        public async Task<ActionResult<bool>> Exists([FromQuery] GetDocumentExistQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            return result;
         }
 
         [HttpPost]
