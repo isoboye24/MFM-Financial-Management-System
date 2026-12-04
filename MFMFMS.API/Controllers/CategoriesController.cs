@@ -6,10 +6,10 @@ using MFMFMS.Application.Features.Categories.Commands.PermanentDeleteCategory;
 using MFMFMS.Application.Features.Categories.Commands.RestoreCategory;
 using MFMFMS.Application.Features.Categories.Commands.UpdateCategory;
 using MFMFMS.Application.Features.Categories.Queries.GetCategoryDetail;
+using MFMFMS.Application.Features.Categories.Queries.GetCategoryExist;
 using MFMFMS.Application.Features.Categories.Queries.GetCategoryLists;
 using MFMFMS.Application.Features.Categories.Queries.GetDeletedCategoryLists;
 using MFMFMS.Application.Utilities;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MFMFMS.API.Controllers
@@ -22,6 +22,14 @@ namespace MFMFMS.API.Controllers
         public CategoriesController(IMediator mediator)
         {
             _mediator = mediator;
+        }
+
+        [HttpGet("exists")]
+        public async Task<ActionResult<bool>> Exists([FromQuery] GetCategoryExistQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            return result;
         }
 
         [HttpPost]

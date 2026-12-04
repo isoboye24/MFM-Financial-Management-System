@@ -26,7 +26,9 @@ namespace MFMFMS.Persistence.Repositories
             var startOfDay = date.Date;
             var endOfDay = startOfDay.AddDays(1);
 
-            var exists = await _db.Expenditures.Where(x => x.Summary == summary && x.Date >= startOfDay && x.Date < endOfDay && x.IsDeleted == isDeleted).AnyAsync();
+            summary = summary.Trim().ToLower();
+
+            var exists = await _db.Expenditures.Where(x => x.Summary.ToLower() == summary && x.Date >= startOfDay && x.Date < endOfDay && x.IsDeleted == isDeleted).AnyAsync();
 
             if (exists)
             {

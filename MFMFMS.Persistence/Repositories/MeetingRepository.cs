@@ -22,7 +22,9 @@ namespace MFMFMS.Persistence.Repositories
             var startOfDay = date.Date;
             var endOfDay = startOfDay.AddDays(1);
 
-            var exists = await _db.Meetings.Where(x => x.Minister == minister && x.Date >= startOfDay && x.Date < endOfDay && x.MeetingCategoryId == meetingCategoryId 
+            minister = minister.Trim().ToLower();
+
+            var exists = await _db.Meetings.Where(x => x.Minister.ToLower() == minister && x.Date >= startOfDay && x.Date < endOfDay && x.MeetingCategoryId == meetingCategoryId 
             && x.IsDeleted == isDeleted).AnyAsync();
 
             if (exists)

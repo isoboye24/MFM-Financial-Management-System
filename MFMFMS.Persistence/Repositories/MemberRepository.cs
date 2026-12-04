@@ -19,7 +19,10 @@ namespace MFMFMS.Persistence.Repositories
 
         public async Task<bool> Exists(string FirstName, string LastName, string PhoneNumber, bool isDeleted = false)
         {
-            var exists = await _db.Members.Where(x => x.FirstName == FirstName && x.LastName == LastName && x.PhoneNumber == PhoneNumber && x.IsDeleted == isDeleted).AnyAsync();
+            FirstName = FirstName.Trim().ToLower();
+            LastName = LastName.Trim().ToLower();
+
+            var exists = await _db.Members.Where(x => x.FirstName.ToLower() == FirstName && x.LastName.ToLower() == LastName && x.PhoneNumber == PhoneNumber && x.IsDeleted == isDeleted).AnyAsync();
 
             if (exists)
             {
