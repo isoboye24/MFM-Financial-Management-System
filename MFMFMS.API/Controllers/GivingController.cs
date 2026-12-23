@@ -1,6 +1,5 @@
 ﻿using MFMFMS.API.DTOs.Givings;
 using MFMFMS.API.Utilities;
-using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Queries.GetFSMonthlyReportExist;
 using MFMFMS.Application.Features.Givings.Commands.CreateGivings;
 using MFMFMS.Application.Features.Givings.Commands.DeleteGiving;
 using MFMFMS.Application.Features.Givings.Commands.PermanentDeleteGiving;

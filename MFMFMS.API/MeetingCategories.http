@@ -1,5 +1,9 @@
 @Host = http://192.168.0.195:7200/api/meeting-categories
 
+### Exists
+
+GET {{Host}}/exists?name=Bible+school
+
 ### Insert
 
 Post {{Host}}

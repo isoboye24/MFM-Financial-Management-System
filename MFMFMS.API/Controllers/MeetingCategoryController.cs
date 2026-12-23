@@ -7,6 +7,7 @@ using MFMFMS.Application.Features.MeetingCategories.Commands.RestoreMeetingCateg
 using MFMFMS.Application.Features.MeetingCategories.Commands.UpdateMeetingCategory;
 using MFMFMS.Application.Features.MeetingCategories.Queries.GetDeletedMeetingCategoryLists;
 using MFMFMS.Application.Features.MeetingCategories.Queries.GetMeetingCategoryDetail;
+using MFMFMS.Application.Features.MeetingCategories.Queries.GetMeetingCategoryExist;
 using MFMFMS.Application.Features.MeetingCategories.Queries.GetMeetingCategoryLists;
 using MFMFMS.Application.Utilities;
 using Microsoft.AspNetCore.Mvc;
@@ -93,6 +94,14 @@ namespace MFMFMS.API.Controllers
         {
             await _mediator.Send(new PermanentDeleteMeetingCategoryCommand { Id = id });
             return NoContent();
+        }
+
+        [HttpGet("exists")]
+        public async Task<ActionResult<bool>> Exists([FromQuery] MeetingCategoryExistQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            return result;
         }
     }
 }
