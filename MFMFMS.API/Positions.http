@@ -1,5 +1,11 @@
 @Host = http://192.168.0.195:7200/api/positions
 
+
+### Exists
+
+GET {{Host}}/exists?name=Manager
+Accept: application/json
+
 ### Insert
 
 Post {{Host}}

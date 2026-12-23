@@ -7,6 +7,7 @@ using MFMFMS.Application.Features.Positions.Commands.RestorePosition;
 using MFMFMS.Application.Features.Positions.Commands.UpdatePosition;
 using MFMFMS.Application.Features.Positions.Queries.GetDeletedPositionLists;
 using MFMFMS.Application.Features.Positions.Queries.GetPositionDetail;
+using MFMFMS.Application.Features.Positions.Queries.GetPositionExist;
 using MFMFMS.Application.Features.Positions.Queries.GetPositionLists;
 using MFMFMS.Application.Utilities;
 using Microsoft.AspNetCore.Mvc;
@@ -94,6 +95,14 @@ namespace MFMFMS.API.Controllers
         {
             await _mediator.Send(new PermanentDeletePositionCommand { Id = id });
             return NoContent();
+        }
+
+        [HttpGet("exists")]
+        public async Task<ActionResult<bool>> Exists([FromQuery] PositionExistQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            return result;
         }
     }
 }
