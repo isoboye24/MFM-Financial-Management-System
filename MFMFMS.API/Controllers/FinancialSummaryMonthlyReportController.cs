@@ -1,12 +1,14 @@
 ﻿using MFMFMS.API.DTOs.FinancialSummaryMonthlyReports;
 using MFMFMS.API.Utilities;
 using MFMFMS.Application.Contracts.PDF;
+using MFMFMS.Application.Features.Expenditures.Queries.GetExpenditureExist;
 using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Commands.CreateFSMonthlyReports;
 using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Commands.DeleteFSMonthlyReportsPermanently;
 using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Commands.UpdateFSMonthlyReports;
 using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Queries.GetFinancialSummaryMonthlyReportDetail;
 using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Queries.GetFinancialSummaryMonthlyReportLists;
 using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Queries.GetFinancialSummaryMonthlyReportPDF;
+using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Queries.GetFSMonthlyReportExist;
 using MFMFMS.Application.Utilities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -46,14 +48,14 @@ namespace MFMFMS.API.Controllers
             return result.Items;
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{id:guid}")]
         public async Task<ActionResult<FinancialSummaryMonthlyReportDetailDTO>> GetById(Guid id)
         {
             var query = new GetFinancialSummaryMonthlyReportDetailQuery { Id = id };
             return await _mediator.Send(query);
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("{id:guid}")]
         public async Task<IActionResult> Update(Guid id, UpdateFinancialSummaryMonthlyReportsDTO updateReportDTO)
         {
             var command = new UpdateFSMonthlyReportsCommand
@@ -68,14 +70,14 @@ namespace MFMFMS.API.Controllers
             return NoContent();
         }
 
-        [HttpDelete("{id}/permanent")]
+        [HttpDelete("{id:guid}/permanent")]
         public async Task<IActionResult> DeletePermanently(Guid id)
         {
             await _mediator.Send(new PermanentDeleteFSMonthlyReportCommand { Id = id });
             return NoContent();
         }
 
-        [HttpGet("{id}/pdf-data")]
+        [HttpGet("{id:guid}/pdf-data")]
         public async Task<ActionResult<FinancialSummaryMonthlyReportPDFDTO>> GetPDFData(Guid id)
         {
             var query = new GetFinancialSummaryMonthlyReportPDFQuery
@@ -104,5 +106,12 @@ namespace MFMFMS.API.Controllers
             return File(pdfBytes, "application/pdf", fileName);
         }
 
+        [HttpGet("exists")]
+        public async Task<ActionResult<bool>> Exists([FromQuery] FSMonthlyReportExistQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            return result;
+        }
     }
 }

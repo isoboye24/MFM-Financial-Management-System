@@ -1,5 +1,10 @@
 @Host = http://192.168.0.195:7200/api/financial-summary-monthly-reports
 
+### Exists
+
+GET {{Host}}/exists?year=2026&month=8
+
+
 ### Insert
 
 Post {{Host}}
