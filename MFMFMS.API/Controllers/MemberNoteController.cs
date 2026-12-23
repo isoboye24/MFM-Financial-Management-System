@@ -8,6 +8,7 @@ using MFMFMS.Application.Features.MemberNotes.Commands.UpdateMemberNote;
 using MFMFMS.Application.Features.MemberNotes.Queries.GetDeletedMemberNoteLists;
 using MFMFMS.Application.Features.MemberNotes.Queries.GetMemberNoteByMemberIdLists;
 using MFMFMS.Application.Features.MemberNotes.Queries.GetMemberNoteDetail;
+using MFMFMS.Application.Features.MemberNotes.Queries.GetMemberNoteExist;
 using MFMFMS.Application.Features.MemberNotes.Queries.GetMemberNoteLists;
 using MFMFMS.Application.Utilities;
 using Microsoft.AspNetCore.Mvc;
@@ -114,6 +115,14 @@ namespace MFMFMS.API.Controllers
         public IActionResult Test()
         {
             return Ok("MemberNoteController is responding!");
+        }
+
+        [HttpGet("exists")]
+        public async Task<ActionResult<bool>> Exists([FromQuery] MemberNoteExistQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            return result;
         }
     }
 }

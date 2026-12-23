@@ -1,5 +1,10 @@
 @Host = http://192.168.0.195:7200/api/member-notes
 
+### Exists
+
+GET {{Host}}/exists?noteTitle=Visit+Agnes&memberId=01a19489-3f39-7834-a3e6-e7e168763989
+Accept: application/json
+
 ### Insert
 
 Post {{Host}}
