@@ -11,6 +11,7 @@
                 Date = giving.Date,
                 Summary = giving.Summary,
                 CategoryName = giving.Category?.Name ?? string.Empty,
+                CategoryId = giving.CategoryId,
                 MessageTitle = giving.Meeting?.MessageTitle ?? string.Empty,
 
                 MeetingId = giving.MeetingId,

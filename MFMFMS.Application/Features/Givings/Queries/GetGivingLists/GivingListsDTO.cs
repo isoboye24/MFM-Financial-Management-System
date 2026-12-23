@@ -7,6 +7,7 @@
         public DateTime Date { get; set; }
         public string Summary { get; set; } = string.Empty;
         public string CategoryName { get; set; } = string.Empty;
+        public Guid CategoryId { get; set; }
         public string MessageTitle { get; set; } = string.Empty;
 
         public Guid MeetingId { get; set; }

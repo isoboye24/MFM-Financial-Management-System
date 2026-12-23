@@ -1,5 +1,9 @@
 @Host = http://192.168.0.195:7200/api/givings
 
+### Exists
+
+GET {{Host}}/exists?MeetingId=01a0a4e2-699e-73f6-8965-0504ec78aadf&CategoryId=01a0a4e2-699e-73f6-8965-0504ec78aadf
+
 ### Insert
 
 Post {{Host}}

@@ -1,5 +1,6 @@
 ﻿using MFMFMS.API.DTOs.Givings;
 using MFMFMS.API.Utilities;
+using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Queries.GetFSMonthlyReportExist;
 using MFMFMS.Application.Features.Givings.Commands.CreateGivings;
 using MFMFMS.Application.Features.Givings.Commands.DeleteGiving;
 using MFMFMS.Application.Features.Givings.Commands.PermanentDeleteGiving;
@@ -8,6 +9,7 @@ using MFMFMS.Application.Features.Givings.Commands.UpdateGiving;
 using MFMFMS.Application.Features.Givings.Queries.GetAnnualGivingStatistics;
 using MFMFMS.Application.Features.Givings.Queries.GetDeletedGivingLists;
 using MFMFMS.Application.Features.Givings.Queries.GetGivingDetail;
+using MFMFMS.Application.Features.Givings.Queries.GetGivingExist;
 using MFMFMS.Application.Features.Givings.Queries.GetGivingLists;
 using MFMFMS.Application.Features.Givings.Queries.GetGivingListsByMonthAndYear;
 using MFMFMS.Application.Features.Givings.Queries.GetMonthlyGivingStatistics;
@@ -147,6 +149,14 @@ namespace MFMFMS.API.Controllers
             HttpContext.InsertPaginationInformationInHeader(result.TotalAmountOfRecords);
 
             return result.Items;
+        }
+
+        [HttpGet("exists")]
+        public async Task<ActionResult<bool>> Exists([FromQuery] GivingExistQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            return result;
         }
     }
 }
