@@ -17,15 +17,12 @@ namespace MFMFMS.Persistence.Repositories
             _db = db;
         }
 
-        public async Task<bool> Exists(string minister, DateTime date, Guid meetingCategoryId, bool isDeleted = false)
+        public async Task<bool> Exists(string minister, int year, int month, int day, Guid meetingCategoryId, bool isDeleted = false)
         {
-            var startOfDay = date.Date;
-            var endOfDay = startOfDay.AddDays(1);
-
             minister = minister.Trim().ToLower();
 
-            var exists = await _db.Meetings.Where(x => x.Minister.ToLower() == minister && x.Date >= startOfDay && x.Date < endOfDay && x.MeetingCategoryId == meetingCategoryId 
-            && x.IsDeleted == isDeleted).AnyAsync();
+            var exists = await _db.Meetings.Where(x => x.Minister.ToLower() == minister && x.Date.Year == year && x.Date.Month == month && x.Date.Day == day 
+            && x.MeetingCategoryId == meetingCategoryId && x.IsDeleted == isDeleted).AnyAsync();
 
             if (exists)
             {

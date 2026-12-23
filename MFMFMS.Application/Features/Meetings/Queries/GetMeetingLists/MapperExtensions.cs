@@ -16,7 +16,8 @@ namespace MFMFMS.Application.Features.Meetings.Queries.GetMeetingLists
                 NoOfMaleAttendance = meeting.NoOfMaleAttendance,
                 NoOfFemaleAttendance = meeting.NoOfFemaleAttendance,
                 NoOfChildrenAttendance = meeting.NoOfChildrenAttendance,
-                MeetingCategory = meeting.MeetingCategory?.Name ?? string.Empty
+                MeetingCategory = meeting.MeetingCategory?.Name ?? string.Empty,
+                MeetingCategoryId = meeting.MeetingCategoryId
             };
         }
     }

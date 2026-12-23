@@ -18,7 +18,7 @@ namespace MFMFMS.Application.Features.Meetings.Commands.CreateMeetings
 
         public async Task<Guid> Handle(CreateMeetingsCommand request)
         {
-            bool exists = await _repository.Exists(request.Minister, request.Date, request.MeetingCategoryId);
+            bool exists = await _repository.Exists(request.Minister, request.Date.Year, request.Date.Month, request.Date.Day, request.MeetingCategoryId);
 
             if (exists)
             {

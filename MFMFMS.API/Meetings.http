@@ -1,5 +1,9 @@
 @Host = http://192.168.0.195:7200/api/meetings
 
+### Exists
+
+GET {{Host}}/exists?minister=Sis.+Rachel+Nkroma&year=2026&month=12&day=03&meetingCategoryId=01a068e7-272d-7d85-8d77-e00227de487d
+
 ### Insert
 
 Post {{Host}}

@@ -7,6 +7,7 @@ using MFMFMS.Application.Features.Meetings.Commands.RestoreMeeting;
 using MFMFMS.Application.Features.Meetings.Commands.UpdateMeeting;
 using MFMFMS.Application.Features.Meetings.Queries.GetDeletedMeetingLists;
 using MFMFMS.Application.Features.Meetings.Queries.GetMeetingDetail;
+using MFMFMS.Application.Features.Meetings.Queries.GetMeetingExist;
 using MFMFMS.Application.Features.Meetings.Queries.GetMeetingLists;
 using MFMFMS.Application.Features.Meetings.Queries.GetMeetingListsByMonthAndYear;
 using MFMFMS.Application.Features.Meetings.Queries.SearchMeeting;
@@ -130,6 +131,14 @@ namespace MFMFMS.API.Controllers
             HttpContext.InsertPaginationInformationInHeader(result.TotalAmountOfRecords);
 
             return result.Items;
+        }
+
+        [HttpGet("exists")]
+        public async Task<ActionResult<bool>> Exists([FromQuery] MeetingExistQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            return result;
         }
     }
 }
