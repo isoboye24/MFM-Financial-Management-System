@@ -8,6 +8,7 @@ using MFMFMS.Application.Features.Members.Commands.RestoreMember;
 using MFMFMS.Application.Features.Members.Commands.UpdateMember;
 using MFMFMS.Application.Features.Members.Queries.GetDeletedMemberLists;
 using MFMFMS.Application.Features.Members.Queries.GetMemberDetail;
+using MFMFMS.Application.Features.Members.Queries.GetMemberExist;
 using MFMFMS.Application.Features.Members.Queries.GetMemberLists;
 using MFMFMS.Application.Features.Members.Queries.GetTotalMemberStatistics;
 using MFMFMS.Application.Features.Members.Queries.SearchMembers;
@@ -192,6 +193,14 @@ namespace MFMFMS.API.Controllers
             HttpContext.InsertPaginationInformationInHeader(result.TotalAmountOfRecords);
 
             return result.Items;
+        }
+
+        [HttpGet("exists")]
+        public async Task<ActionResult<bool>> Exists([FromQuery] MemberExistQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            return result;
         }
     }
 }

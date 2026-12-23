@@ -1,5 +1,11 @@
 @Host = http://192.168.0.195:7200/api/members
 
+### Exists
+
+GET {{Host}}/exists?firstName=Daniel&lastName=Graceman&phoneNumber=%2B2348054687253
+Accept: application/json
+
+
 ### Insert
 
 Post {{Host}}
