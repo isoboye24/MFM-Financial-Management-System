@@ -4,6 +4,6 @@ namespace MFMFMS.Application.Contracts.Repositories
 {
     public interface IScriptureRepository : IRepository<Scripture>
     {
-        
+        Task<Scripture?> GetFirst();
     }
 }

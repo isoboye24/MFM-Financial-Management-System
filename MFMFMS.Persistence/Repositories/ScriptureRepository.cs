@@ -1,5 +1,6 @@
 ﻿using MFMFMS.Application.Contracts.Repositories;
 using MFMFMS.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace MFMFMS.Persistence.Repositories
 {
@@ -11,6 +12,12 @@ namespace MFMFMS.Persistence.Repositories
             _db = db;
         }
 
-
+        public async Task<Scripture?> GetFirst()
+        {
+            return await _db.Scriptures
+                        .AsNoTracking()
+                        .OrderBy(x => x.CreationTime)
+                        .FirstOrDefaultAsync();
+        }
     }
 }
