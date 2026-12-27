@@ -1,6 +1,7 @@
 ﻿using MFMFMS.API.DTOs.Scripture;
 using MFMFMS.Application.Features.Scripture.Commands.CreateScripture;
 using MFMFMS.Application.Features.Scripture.Queries.GetScripture;
+using MFMFMS.Application.Features.Scripture.Queries.GetScriptureDetail;
 using MFMFMS.Application.Utilities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -33,6 +34,13 @@ namespace MFMFMS.API.Controllers
         public async Task<ActionResult<ScriptureDTO>> GetFirst()
         {
             return await _mediator.Send(new GetScriptureQuery());
+        }
+
+        [HttpGet("{id:guid}")]
+        public async Task<ActionResult<ScriptureDetailDTO>> GetById(Guid id)
+        {
+            var query = new GetScriptureDetailQuery { Id = id };
+            return await _mediator.Send(query);
         }
     }
 }

@@ -7,7 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Features\Scripture\Queries\GetScriptureDetail\" />
     <Folder Include="Notifications\" />
   </ItemGroup>
 

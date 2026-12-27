@@ -15,6 +15,11 @@ Content-type: application/json
 GET {{Host}}
 ACCEPT: application/json
 
+### Get by Id
+
+GET {{Host}}/01a2b8f2-50fb-7008-a997-553d04f578d9
+ACCEPT: application/json
+
 ### Update by Id
 
 PUT {{Host}}/019fde4a-be8b-78e0-b0c4-665b1cdd9fdf
