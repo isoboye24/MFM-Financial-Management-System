@@ -25,7 +25,8 @@ namespace MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Queries.Get
             return new FinancialSummaryMonthlyReportExpenditureDTO
             {
                 Summary = expenditure.Summary,
-                Amount = expenditure.Amount
+                Amount = expenditure.Amount,
+                Date = expenditure.Date
             };
         }
 
