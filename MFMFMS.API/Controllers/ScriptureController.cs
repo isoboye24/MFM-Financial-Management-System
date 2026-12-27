@@ -1,5 +1,6 @@
 ﻿using MFMFMS.API.DTOs.Scripture;
 using MFMFMS.Application.Features.Scripture.Commands.CreateScripture;
+using MFMFMS.Application.Features.Scripture.Commands.UpdateScripture;
 using MFMFMS.Application.Features.Scripture.Queries.GetScripture;
 using MFMFMS.Application.Features.Scripture.Queries.GetScriptureDetail;
 using MFMFMS.Application.Utilities;
@@ -41,6 +42,20 @@ namespace MFMFMS.API.Controllers
         {
             var query = new GetScriptureDetailQuery { Id = id };
             return await _mediator.Send(query);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(Guid id, UpdateScriptureDTO updateScriptureDTO)
+        {
+            var command = new UpdateScriptureCommand
+            {
+                Id = id,
+                ScriptureText = updateScriptureDTO.ScriptureText,
+                ScriptureReference = updateScriptureDTO.ScriptureReference
+            };
+
+            await _mediator.Send(command);
+            return NoContent();
         }
     }
 }

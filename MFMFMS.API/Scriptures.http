@@ -22,10 +22,11 @@ ACCEPT: application/json
 
 ### Update by Id
 
-PUT {{Host}}/019fde4a-be8b-78e0-b0c4-665b1cdd9fdf
+PUT {{Host}}/01a2b8f2-50fb-7008-a997-553d04f578d9
 Content-type: application/json
 {
-  "name": "Pastor"
+  "scriptureText": "... It is more blessed to give than to receive.",
+  "scriptureReference": "Acts 20:35" 
 }
 
 ### Permanently Delete by Id
