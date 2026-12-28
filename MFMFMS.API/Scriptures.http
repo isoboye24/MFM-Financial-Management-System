@@ -17,12 +17,12 @@ ACCEPT: application/json
 
 ### Get by Id
 
-GET {{Host}}/01a2b8f2-50fb-7008-a997-553d04f578d9
+GET {{Host}}/01a2beae-5e9d-7627-89ea-03844d57cde6
 ACCEPT: application/json
 
 ### Update by Id
 
-PUT {{Host}}/01a2b8f2-50fb-7008-a997-553d04f578d9
+PUT {{Host}}/01a2beae-5e9d-7627-89ea-03844d57cde6
 Content-type: application/json
 {
   "scriptureText": "... It is more blessed to give than to receive.",
@@ -31,4 +31,4 @@ Content-type: application/json
 
 ### Permanently Delete by Id
 
-DELETE {{Host}}/019fe23b-6128-76ba-bfa2-b9d9726e2877/permanent
+DELETE {{Host}}/01a2b8f2-50fb-7008-a997-553d04f578d9/permanent

@@ -1,5 +1,6 @@
 ﻿using MFMFMS.API.DTOs.Scripture;
 using MFMFMS.Application.Features.Scripture.Commands.CreateScripture;
+using MFMFMS.Application.Features.Scripture.Commands.PermanentDeleteScripture;
 using MFMFMS.Application.Features.Scripture.Commands.UpdateScripture;
 using MFMFMS.Application.Features.Scripture.Queries.GetScripture;
 using MFMFMS.Application.Features.Scripture.Queries.GetScriptureDetail;
@@ -44,7 +45,7 @@ namespace MFMFMS.API.Controllers
             return await _mediator.Send(query);
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("{id:guid}")]
         public async Task<IActionResult> Update(Guid id, UpdateScriptureDTO updateScriptureDTO)
         {
             var command = new UpdateScriptureCommand
@@ -55,6 +56,13 @@ namespace MFMFMS.API.Controllers
             };
 
             await _mediator.Send(command);
+            return NoContent();
+        }
+
+        [HttpDelete("{id:guid}/permanent")]
+        public async Task<IActionResult> DeletePermanently(Guid id)
+        {
+            await _mediator.Send(new PermanentDeleteScriptureCommand { Id = id });
             return NoContent();
         }
     }

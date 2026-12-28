@@ -44,14 +44,14 @@ namespace MFMFMS.API.Controllers
             return result.Items;
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{id:guid}")]
         public async Task<ActionResult<PositionDetailDTO>> GetById(Guid id)
         {
             var query = new GetPositionDetailQuery { Id = id };
             return await _mediator.Send(query);
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("{id:guid}")]
         public async Task<IActionResult> Update(Guid id, UpdatePositionDTO updatePositionDTO)
         {
             var command = new UpdatePositionCommand
@@ -64,7 +64,7 @@ namespace MFMFMS.API.Controllers
             return NoContent();
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("{id:guid}")]
         public async Task<IActionResult> Delete(Guid id)
         {
             await _mediator.Send(new DeletePositionCommand { Id = id });
@@ -79,7 +79,7 @@ namespace MFMFMS.API.Controllers
             return result.Items;
         }
 
-        [HttpPut("{id}/restore")]
+        [HttpPut("{id:guid}/restore")]
         public async Task<IActionResult> Restore(Guid id)
         {
             await _mediator.Send(new RestorePositionCommand
@@ -90,7 +90,7 @@ namespace MFMFMS.API.Controllers
             return NoContent();
         }
 
-        [HttpDelete("{id}/permanent")]
+        [HttpDelete("{id:guid}/permanent")]
         public async Task<IActionResult> DeletePermanently(Guid id)
         {
             await _mediator.Send(new PermanentDeletePositionCommand { Id = id });
