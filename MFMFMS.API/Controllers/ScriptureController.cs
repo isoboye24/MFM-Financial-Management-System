@@ -4,6 +4,7 @@ using MFMFMS.Application.Features.Scripture.Commands.PermanentDeleteScripture;
 using MFMFMS.Application.Features.Scripture.Commands.UpdateScripture;
 using MFMFMS.Application.Features.Scripture.Queries.GetScripture;
 using MFMFMS.Application.Features.Scripture.Queries.GetScriptureDetail;
+using MFMFMS.Application.Features.Scripture.Queries.GetScriptureExist;
 using MFMFMS.Application.Utilities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -64,6 +65,14 @@ namespace MFMFMS.API.Controllers
         {
             await _mediator.Send(new PermanentDeleteScriptureCommand { Id = id });
             return NoContent();
+        }
+
+        [HttpGet("exists")]
+        public async Task<ActionResult<bool>> Exists([FromQuery] ScriptureExistQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            return result;
         }
     }
 }

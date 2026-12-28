@@ -1,5 +1,6 @@
 ﻿using MFMFMS.Application.Contracts.Persistence;
 using MFMFMS.Application.Contracts.Repositories;
+using MFMFMS.Application.Exceptions;
 using MFMFMS.Application.Utilities;
 
 namespace MFMFMS.Application.Features.Scripture.Commands.CreateScripture
@@ -17,19 +18,28 @@ namespace MFMFMS.Application.Features.Scripture.Commands.CreateScripture
 
         public async Task<Guid> Handle(CreateScriptureCommand request)
         {
-            var scripture = new MFMFMS.Domain.Entities.Scripture(request.ScriptureText, request.ScriptureReference);
+            bool exists = await _repository.Exists();
 
-            try
+            if (exists)
             {
-                var result = await _repository.Add(scripture);
-                await _unitOfWork.Commit();
-                return result.Id;
+                throw new CustomValidationException("The scripture already exists.");
             }
-            catch (Exception)
+            else
             {
-                await _unitOfWork.Rollback();
-                throw;
-            }
+                var scripture = new MFMFMS.Domain.Entities.Scripture(request.ScriptureText, request.ScriptureReference);
+
+                try
+                {
+                    var result = await _repository.Add(scripture);
+                    await _unitOfWork.Commit();
+                    return result.Id;
+                }
+                catch (Exception)
+                {
+                    await _unitOfWork.Rollback();
+                    throw;
+                }
+            }   
         }
     }
 }

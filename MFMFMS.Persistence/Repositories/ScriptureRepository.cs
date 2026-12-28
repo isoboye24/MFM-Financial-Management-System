@@ -12,6 +12,11 @@ namespace MFMFMS.Persistence.Repositories
             _db = db;
         }
 
+        public async Task<bool> Exists()
+        {
+            return await _db.Scriptures.AnyAsync(x => !x.IsDeleted);
+        }
+
         public async Task<Scripture?> GetFirst()
         {
             return await _db.Scriptures
