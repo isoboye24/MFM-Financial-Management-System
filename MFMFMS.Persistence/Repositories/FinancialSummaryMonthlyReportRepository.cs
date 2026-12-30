@@ -61,6 +61,8 @@ namespace MFMFMS.Persistence.Repositories
             {
                 searchTerm = searchTerm.Trim();
 
+                var matchingMonths = GetMatchingMonthNumbers(searchTerm);
+
                 // Numeric search
                 var isInteger = int.TryParse(
                     searchTerm,
@@ -130,6 +132,9 @@ namespace MFMFMS.Persistence.Repositories
                         x.UpdatedAt.HasValue &&
                         x.UpdatedAt.Value >= date.Date &&
                         x.UpdatedAt.Value < date.Date.AddDays(1))
+
+                    // Month name search
+                    || matchingMonths.Contains(x.Month)
                 );
             }
 
@@ -145,6 +150,46 @@ namespace MFMFMS.Persistence.Repositories
                 .ToListAsync();
 
             return (items, totalCount);
+        }
+
+
+        private static List<int> GetMatchingMonthNumbers(string searchTerm)
+        {
+            var cultures = new[]
+            {
+        CultureInfo.InvariantCulture,
+        CultureInfo.GetCultureInfo("en-US"),
+        CultureInfo.GetCultureInfo("de-DE"),
+        CultureInfo.CurrentCulture
+    };
+
+            var matchingMonths = new List<int>();
+
+            for (var month = 1; month <= 12; month++)
+            {
+                foreach (var culture in cultures)
+                {
+                    var fullName = culture.DateTimeFormat
+                        .GetMonthName(month);
+
+                    var abbreviatedName = culture.DateTimeFormat
+                        .GetAbbreviatedMonthName(month);
+
+                    if (fullName.StartsWith(
+                            searchTerm,
+                            StringComparison.OrdinalIgnoreCase)
+                        ||
+                        abbreviatedName.StartsWith(
+                            searchTerm,
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        matchingMonths.Add(month);
+                        break;
+                    }
+                }
+            }
+
+            return matchingMonths;
         }
 
     }
