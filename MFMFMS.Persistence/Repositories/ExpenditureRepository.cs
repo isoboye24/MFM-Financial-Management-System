@@ -9,6 +9,7 @@ using MFMFMS.Domain.Entities;
 using MFMFMS.Persistence.Utilities;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace MFMFMS.Persistence.Repositories
 {
@@ -21,14 +22,21 @@ namespace MFMFMS.Persistence.Repositories
             _db = db;
         }
 
-        public async Task<bool> Exists(string summary, DateTime date, bool isDeleted = false)
+        public async Task<bool> Exists(string summary, DateTime date, bool isDeleted = false, Guid? excludeId = null)
         {
             var startOfDay = date.Date;
             var endOfDay = startOfDay.AddDays(1);
 
             summary = summary.Trim().ToLower();
 
-            var exists = await _db.Expenditures.Where(x => x.Summary.ToLower() == summary && x.Date >= startOfDay && x.Date < endOfDay && x.IsDeleted == isDeleted).AnyAsync();
+            var query = _db.Expenditures.Where(x => x.Summary.ToLower() == summary && x.Date >= startOfDay && x.Date < endOfDay && x.IsDeleted == isDeleted);
+
+            if (excludeId.HasValue)
+            {
+                query = query.Where(x => x.Id != excludeId.Value);
+            }
+
+            var exists = await query.AnyAsync();
 
             if (exists)
             {

@@ -2,6 +2,7 @@
 using MFMFMS.Application.Contracts.Repositories;
 using MFMFMS.Application.Exceptions;
 using MFMFMS.Application.Utilities;
+using System.ComponentModel.DataAnnotations;
 
 namespace MFMFMS.Application.Features.Expenditures.Commands.UpdateExpenditure
 {
@@ -22,6 +23,13 @@ namespace MFMFMS.Application.Features.Expenditures.Commands.UpdateExpenditure
             if (expenditure == null)
             {
                 throw new NotFoundException("Expenditure not found.");
+            }
+
+            var exists = await _repository.Exists(request.Summary, request.Date, isDeleted: false, excludeId: request.Id);
+
+            if (exists)
+            {
+                throw new ValidationException("An expenditure with this name already exists.");
             }
 
             expenditure.UpdateSummary(request.Summary);

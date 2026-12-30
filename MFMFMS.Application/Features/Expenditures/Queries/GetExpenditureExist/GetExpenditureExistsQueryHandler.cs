@@ -14,7 +14,7 @@ namespace MFMFMS.Application.Features.Expenditures.Queries.GetExpenditureExist
 
         public async Task<bool> Handle(GetExpenditureExistsQuery request)
         {
-            return await _repository.Exists(request.Summary.Trim(), request.Date);
+            return await _repository.Exists(request.Summary.Trim(), request.Date, isDeleted: false, excludeId: request.ExcludeId);
         }
     }
 }

@@ -6,5 +6,6 @@ namespace MFMFMS.Application.Features.Expenditures.Queries.GetExpenditureExist
     {
         public string Summary { get; set; } = string.Empty;
         public DateTime Date { get; set; }
+        public Guid? ExcludeId { get; set; }
     }
 }

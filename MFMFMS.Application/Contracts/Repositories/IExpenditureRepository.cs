@@ -10,7 +10,7 @@ namespace MFMFMS.Application.Contracts.Repositories
 {
     public interface IExpenditureRepository : IRepository<Expenditure>
     {
-        Task<bool> Exists(string summary, DateTime date, bool isDeleted = false);
+        Task<bool> Exists(string summary, DateTime date, bool isDeleted = false, Guid? excludeId = null);
         Task<IEnumerable<Expenditure>> GetFiltered(ExpendituresFilterDTO filter);
         Task<IEnumerable<Expenditure>> GetDeletedFiltered(DeletedExpendituresFilterDTO filter);
         Task<IEnumerable<Expenditure>> GetFilteredByMonthAndYear(ExpenditureListsByMonthAndYearFilterDTO filter);
