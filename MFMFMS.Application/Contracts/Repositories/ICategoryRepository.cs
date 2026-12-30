@@ -6,7 +6,7 @@ namespace MFMFMS.Application.Contracts.Repositories
 {
     public interface ICategoryRepository : IRepository<Category>
     {
-        Task<bool> Exists(string name, bool isDeleted = false);
+        Task<bool> Exists(string name, bool isDeleted = false, Guid? excludeId = null);
         Task<IEnumerable<Category>> GetFiltered(CategoriesFilterDTO filter);
 
         Task<IEnumerable<Category>> GetDeletedFiltered(DeletedCategoriesFilterDTO filter);

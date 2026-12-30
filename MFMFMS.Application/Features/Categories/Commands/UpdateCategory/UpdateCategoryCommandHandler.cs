@@ -2,6 +2,7 @@
 using MFMFMS.Application.Contracts.Repositories;
 using MFMFMS.Application.Exceptions;
 using MFMFMS.Application.Utilities;
+using System.ComponentModel.DataAnnotations;
 
 namespace MFMFMS.Application.Features.Categories.Commands.UpdateCategory
 {
@@ -24,6 +25,14 @@ namespace MFMFMS.Application.Features.Categories.Commands.UpdateCategory
             {
                 throw new NotFoundException("Category is required");
             }
+
+            var exists = await _repository.Exists(request.Name, isDeleted: false, excludeId: request.Id);
+
+            if (exists)
+            {
+                throw new ValidationException("A category with this name already exists.");
+            }
+
             category.UpdateName(request.Name);
 
             try

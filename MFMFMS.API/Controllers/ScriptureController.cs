@@ -60,7 +60,7 @@ namespace MFMFMS.API.Controllers
             return NoContent();
         }
 
-        [HttpDelete("{id:guid}/permanent")]
+        [HttpDelete("{id:guid}")]
         public async Task<IActionResult> DeletePermanently(Guid id)
         {
             await _mediator.Send(new PermanentDeleteScriptureCommand { Id = id });

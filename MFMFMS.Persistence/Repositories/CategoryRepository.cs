@@ -15,11 +15,18 @@ namespace MFMFMS.Persistence.Repositories
             _db = db;
         }
 
-        public async Task<bool> Exists(string name, bool isDeleted = false)
+        public async Task<bool> Exists(string name, bool isDeleted = false, Guid? excludeId = null)
         {
             name = name.Trim().ToLower();
 
-            var exists = await _db.Categories.Where(x => x.Name.ToLower() == name && x.IsDeleted == isDeleted).AnyAsync();
+            var query = _db.Categories.Where(x => x.Name.ToLower() == name && x.IsDeleted == isDeleted);
+
+            if (excludeId.HasValue)
+            {
+                query = query.Where(x => x.Id != excludeId.Value);
+            }
+
+            var exists = await query.AnyAsync();
 
             if (exists)
             {
