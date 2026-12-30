@@ -14,7 +14,7 @@ namespace MFMFMS.Application.Features.Meetings.Queries.GetMeetingExist
 
         public async Task<bool> Handle(MeetingExistQuery request)
         {
-            return await _repository.Exists(request.Minister, request.Year, request.Month, request.Day, request.MeetingCategoryId);
+            return await _repository.Exists(request.Minister, request.Year, request.Month, request.Day, request.MeetingCategoryId, isDeleted: false, excludeId: request.ExcludeId);
         }
     }
 }

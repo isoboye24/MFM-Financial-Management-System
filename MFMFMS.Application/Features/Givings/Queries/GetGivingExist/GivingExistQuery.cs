@@ -6,5 +6,6 @@ namespace MFMFMS.Application.Features.Givings.Queries.GetGivingExist
     {
         public Guid MeetingId { get; set; }
         public Guid CategoryId { get; set; }
+        public Guid? ExcludeId { get; set; }
     }
 }

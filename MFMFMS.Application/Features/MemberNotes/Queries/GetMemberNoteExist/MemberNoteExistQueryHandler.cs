@@ -14,7 +14,7 @@ namespace MFMFMS.Application.Features.MemberNotes.Queries.GetMemberNoteExist
 
         public async Task<bool> Handle(MemberNoteExistQuery request)
         {
-            return await _repository.Exists(request.NoteTitle, request.MemberId);
+            return await _repository.Exists(request.NoteTitle, request.MemberId, isDeleted: false, excludeId: request.ExcludeId);
         }
     }
 }

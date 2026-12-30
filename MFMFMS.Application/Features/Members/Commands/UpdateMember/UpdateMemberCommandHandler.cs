@@ -2,6 +2,7 @@
 using MFMFMS.Application.Contracts.Repositories;
 using MFMFMS.Application.Exceptions;
 using MFMFMS.Application.Utilities;
+using System.ComponentModel.DataAnnotations;
 
 namespace MFMFMS.Application.Features.Members.Commands.UpdateMember
 {
@@ -23,6 +24,14 @@ namespace MFMFMS.Application.Features.Members.Commands.UpdateMember
             {
                 throw new NotFoundException("Member is required");
             }
+
+            var exists = await _repository.Exists(request.FirstName, request.LastName, request.PhoneNumber, isDeleted: false, excludeId: request.Id);
+
+            if (exists)
+            {
+                throw new ValidationException("A member with this information already exists.");
+            }
+
             member.UpdateFirstName(request.FirstName);
             member.UpdateLastName(request.LastName);
             member.UpdateAddress(request.Address);

@@ -7,7 +7,7 @@ namespace MFMFMS.Application.Contracts.Repositories
 {
     public interface IMemberNoteRepository : IRepository<MemberNote>
     {
-        Task<bool> Exists(string noteTitle, Guid memberId, bool isDeleted = false);
+        Task<bool> Exists(string noteTitle, Guid memberId, bool isDeleted = false, Guid? excludeId = null);
         Task<IEnumerable<MemberNote>> GetFiltered(MemberNotesFilterDTO filter);
         Task<IEnumerable<MemberNote>> GetFilteredByMemberId(MemberNoteByMemberIdFilterDTO filter);
         Task<IEnumerable<MemberNote>> GetDeletedFiltered(DeletedMemberNotesFilterDTO filter);

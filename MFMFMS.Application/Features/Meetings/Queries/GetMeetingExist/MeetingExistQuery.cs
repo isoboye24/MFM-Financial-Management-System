@@ -9,5 +9,6 @@ namespace MFMFMS.Application.Features.Meetings.Queries.GetMeetingExist
         public int Month { get; set; }
         public int Day { get; set; }
         public Guid MeetingCategoryId { get; set; }
+        public Guid? ExcludeId { get; set; }
     }
 }

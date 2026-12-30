@@ -2,6 +2,7 @@
 using MFMFMS.Application.Contracts.Repositories;
 using MFMFMS.Application.Exceptions;
 using MFMFMS.Application.Utilities;
+using System.ComponentModel.DataAnnotations;
 
 namespace MFMFMS.Application.Features.MemberNotes.Commands.UpdateMemberNote
 {
@@ -22,6 +23,13 @@ namespace MFMFMS.Application.Features.MemberNotes.Commands.UpdateMemberNote
             if (note is null)
             {
                 throw new NotFoundException("Note is required");
+            }
+
+            var exists = await _repository.Exists(request.NoteTitle, request.MemberId, isDeleted: false, excludeId: request.Id);
+
+            if (exists)
+            {
+                throw new ValidationException("A note with this title already exists for the member.");
             }
 
             note.UpdateMemberId(request.MemberId);

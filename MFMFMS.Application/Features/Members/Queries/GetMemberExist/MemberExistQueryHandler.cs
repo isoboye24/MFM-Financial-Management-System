@@ -14,7 +14,7 @@ namespace MFMFMS.Application.Features.Members.Queries.GetMemberExist
 
         public async Task<bool> Handle(MemberExistQuery request)
         {
-            return await _repository.Exists(request.FirstName, request.LastName, request.PhoneNumber);
+            return await _repository.Exists(request.FirstName, request.LastName, request.PhoneNumber, isDeleted: false, excludeId: request.ExcludeId);
         }
     }
 }

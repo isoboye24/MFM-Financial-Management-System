@@ -2,6 +2,7 @@
 using MFMFMS.Application.Contracts.Repositories;
 using MFMFMS.Application.Exceptions;
 using MFMFMS.Application.Utilities;
+using System.ComponentModel.DataAnnotations;
 
 namespace MFMFMS.Application.Features.Meetings.Commands.UpdateMeeting
 {
@@ -23,6 +24,14 @@ namespace MFMFMS.Application.Features.Meetings.Commands.UpdateMeeting
             {
                 throw new NotFoundException("Meeting is required");
             }
+
+            var exists = await _repository.Exists(request.Minister, request.Date.Year, request.Date.Month, request.Date.Day, request.MeetingCategoryId, isDeleted: false, excludeId: request.Id);
+
+            if (exists)
+            {
+                throw new ValidationException("A meeting with this minister and category already exists.");
+            }
+
             meeting.UpdateMessageTitle(request.MessageTitle);
             meeting.UpdateDate(request.Date);
             meeting.UpdateSummary(request.Summary);

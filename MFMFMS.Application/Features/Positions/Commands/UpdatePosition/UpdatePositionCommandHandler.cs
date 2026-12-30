@@ -2,6 +2,7 @@
 using MFMFMS.Application.Contracts.Repositories;
 using MFMFMS.Application.Exceptions;
 using MFMFMS.Application.Utilities;
+using System.ComponentModel.DataAnnotations;
 
 namespace MFMFMS.Application.Features.Positions.Commands.UpdatePosition
 {
@@ -24,6 +25,14 @@ namespace MFMFMS.Application.Features.Positions.Commands.UpdatePosition
             {
                 throw new NotFoundException("Position is required");
             }
+
+            var exists = await _repository.Exists(request.Name, isDeleted: false, excludeId: request.Id);
+
+            if (exists)
+            {
+                throw new ValidationException("A position with this name already exists.");
+            }
+
             position.UpdateName(request.Name);
 
             try

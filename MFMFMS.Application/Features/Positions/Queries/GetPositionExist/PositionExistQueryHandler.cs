@@ -14,7 +14,7 @@ namespace MFMFMS.Application.Features.Positions.Queries.GetPositionExist
 
         public async Task<bool> Handle(PositionExistQuery request)
         {
-            return await _repository.Exists(request.Name);
+            return await _repository.Exists(request.Name, isDeleted: false, excludeId: request.ExcludeId);
         }
     }
 }

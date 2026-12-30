@@ -14,7 +14,7 @@ namespace MFMFMS.Application.Features.Givings.Queries.GetGivingExist
 
         public async Task<bool> Handle(GivingExistQuery request)
         {
-            return await _repository.Exists(request.MeetingId, request.CategoryId);
+            return await _repository.Exists(request.MeetingId, request.CategoryId, isDeleted: false, excludeId: request.ExcludeId);
         }
     }
 }

@@ -17,12 +17,19 @@ namespace MFMFMS.Persistence.Repositories
             _db = db;
         }
 
-        public async Task<bool> Exists(string FirstName, string LastName, string PhoneNumber, bool isDeleted = false)
+        public async Task<bool> Exists(string FirstName, string LastName, string PhoneNumber, bool isDeleted = false, Guid? excludeId = null)
         {
             FirstName = FirstName.Trim().ToLower();
             LastName = LastName.Trim().ToLower();
 
-            var exists = await _db.Members.Where(x => x.FirstName.ToLower() == FirstName && x.LastName.ToLower() == LastName && x.PhoneNumber == PhoneNumber && x.IsDeleted == isDeleted).AnyAsync();
+            var query = _db.Members.Where(x => x.FirstName.ToLower() == FirstName && x.LastName.ToLower() == LastName && x.PhoneNumber == PhoneNumber && x.IsDeleted == isDeleted);
+
+            if (excludeId.HasValue)
+            {
+                query = query.Where(x => x.Id != excludeId.Value);
+            }
+
+            var exists = await query.AnyAsync();
 
             if (exists)
             {

@@ -10,7 +10,7 @@ namespace MFMFMS.Application.Contracts.Repositories
 {
     public interface IGivingRepository : IRepository<Giving>
     {
-        Task<bool> Exists(Guid MeetingId, Guid CategoryId, bool isDeleted = false);
+        Task<bool> Exists(Guid MeetingId, Guid CategoryId, bool isDeleted = false, Guid? excludeId = null);
         Task<IEnumerable<Giving>> GetFiltered(GivingsFilterDTO filter);
         Task<IEnumerable<Giving>> GetFilteredByMonthAndYear(GivingListsByMonthAndYearFilterDTO filter);
         Task<IEnumerable<Giving>> GetDeletedFiltered(DeletedGivingsFilterDTO filter);

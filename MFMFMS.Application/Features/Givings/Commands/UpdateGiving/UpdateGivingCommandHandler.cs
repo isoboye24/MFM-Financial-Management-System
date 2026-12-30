@@ -2,6 +2,7 @@
 using MFMFMS.Application.Contracts.Repositories;
 using MFMFMS.Application.Exceptions;
 using MFMFMS.Application.Utilities;
+using System.ComponentModel.DataAnnotations;
 
 namespace MFMFMS.Application.Features.Givings.Commands.UpdateGiving
 {
@@ -22,6 +23,13 @@ namespace MFMFMS.Application.Features.Givings.Commands.UpdateGiving
             if (giving is null)
             {
                 throw new NotFoundException("Giving is required");
+            }
+
+            var exists = await _repository.Exists(request.MeetingId, request.CategoryId, isDeleted: false, excludeId: request.Id);
+
+            if (exists)
+            {
+                throw new ValidationException("A giving with this meeting and category already exists.");
             }
 
             giving.UpdateAmount(request.Amount);
