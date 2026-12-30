@@ -7,5 +7,6 @@ namespace MFMFMS.Application.Contracts.Repositories
     {
         Task<bool> Exists(int year, int month, bool isDeleted = false);
         Task<IEnumerable<FinancialSummaryMonthlyReport>> GetFiltered(FinancialSummaryMonthlyReportFilterDTO filter);
+        Task<(IEnumerable<FinancialSummaryMonthlyReport> Items, int TotalCount)> Search(string searchTerm, int page, int recordsPerPage);
     }
 }

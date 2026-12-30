@@ -20,6 +20,11 @@ Content-type: application/json
 GET {{Host}}
 Accept: application/json
 
+### Search
+
+GET {{Host}}/search?searchTerm=-12930&page=1&recordsPerPage=10
+ACCEPT: application/json
+
 
 ### Search by Id
 

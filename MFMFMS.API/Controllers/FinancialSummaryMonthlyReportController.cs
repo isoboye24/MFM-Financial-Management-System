@@ -8,6 +8,7 @@ using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Queries.GetFina
 using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Queries.GetFinancialSummaryMonthlyReportLists;
 using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Queries.GetFinancialSummaryMonthlyReportPDF;
 using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Queries.GetFSMonthlyReportExist;
+using MFMFMS.Application.Features.FinancialSummaryMonthlyReports.Queries.SearchReports;
 using MFMFMS.Application.Utilities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -103,6 +104,16 @@ namespace MFMFMS.API.Controllers
             var fileName = $"ServiceReport_{report.Year}_{report.Month:D2}.pdf";
 
             return File(pdfBytes, "application/pdf", fileName);
+        }
+
+        [HttpGet("search")]
+        public async Task<ActionResult<List<FinancialSummaryMonthlyReportListsDTO>>> Search([FromQuery] SearchReportsQuery query)
+        {
+            var result = await _mediator.Send(query);
+
+            HttpContext.InsertPaginationInformationInHeader(result.TotalAmountOfRecords);
+
+            return result.Items;
         }
 
         [HttpGet("exists")]

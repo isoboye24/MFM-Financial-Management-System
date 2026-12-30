@@ -171,7 +171,6 @@ public sealed class MonthlyServiceReportDocument : IDocument
                 // Church logo
                 row.ConstantItem(115)
                     .Height(90)
-                    .Background(Colors.White)
                     .Padding(3)
                     .Image(churchLogo)
                     .FitArea();
